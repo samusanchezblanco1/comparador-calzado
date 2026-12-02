@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: comparador-postgres
+    environment:
+      POSTGRES_USER: comparador
+      POSTGRES_PASSWORD: comparador
+      POSTGRES_DB: comparador
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+
+volumes:
+  postgres-data:
